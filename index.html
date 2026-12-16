@@ -11,136 +11,209 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#05080f;--pn:#0b1424;--cd:#101d33;--bd:#1e3050;--tx:#e6edf7;--mut:#8ea0bd;--ac:#2f7bff;--nv:#0a1a36;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#060d1c;--pn:#0d1a33;--bd:#1e3358;--tx:#e8eef9;--mut:#8fa2c3;--ac:#2f7bff;--nv:#0a1a36;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--nv);border-bottom:1px solid var(--bd);padding:14px 16px;display:flex;align-items:center;gap:12px}
-header svg{color:#fff;flex:none}header h1{margin:0;font-size:19px}
-nav{background:var(--nv);display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--bd)}
-nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 14px;font:inherit;cursor:pointer}
-nav button.on{color:#fff;border-color:var(--ac)}
-.mv{display:none}
-.wrap{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:900px){.wrap{grid-template-columns:440px 1fr;align-items:start}}
-@media(max-width:899px){.mv{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--bd)}.mv button{flex:1;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);font:inherit}.mv button.on{background:var(--ac);border-color:var(--ac);color:#fff}body.ver .panel{display:none}body:not(.ver) .sheet{display:none}.paper{padding:22px 18px!important}}
-details{background:var(--pn);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px}
+.app{max-width:760px;margin:0 auto;padding:0 14px 110px}
+.hero{background:linear-gradient(135deg,#0a1a36,#134090);margin:0 -14px 14px;padding:22px 18px;border-radius:0 0 24px 24px}
+.hero h1{margin:0 0 6px;font-size:24px;line-height:1.15}.hero p{margin:0;color:#b9c8e6;font-size:14px}
+h2{font-size:20px;margin:6px 0 12px}h3{font-size:16px;margin:16px 0 8px}
+.mut{color:var(--mut);font-size:14px}
+.tabsr{display:flex;gap:8px;overflow-x:auto;padding:6px;background:var(--pn);border:1px solid var(--bd);border-radius:16px;margin-bottom:14px}
+.tabsr button{flex:none;border:0;background:none;color:var(--tx);padding:10px 14px;border-radius:12px;font:inherit;font-size:14px}
+.tabsr button.on{background:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.card{border-radius:20px;padding:16px;min-height:150px;color:#12203f;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:0;text-align:left;font:inherit}
+.card .i{font-size:34px}.card b{font-size:18px;display:block}.card small{color:#44557a;font-size:13px}
+.card .go{align-self:flex-end;width:34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.c1{background:linear-gradient(135deg,#dfe8ff,#c6d6ff)}.c1 .go{background:#2f6bf0}
+.c2{background:linear-gradient(135deg,#dbf6ea,#bfeed8)}.c2 .go{background:#17935a}
+.c3{background:linear-gradient(135deg,#e9e4fc,#d8d0f6)}.c3 .go{background:#5b45c9}
+.c4{background:linear-gradient(135deg,#fff0d2,#fbddaa)}.c4 .go{background:#f09a1a}
+.box{background:var(--pn);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:14px}
+.box h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;text-align:center}
+.stats b{font-size:22px;display:block}.stats span{font-size:12px;color:var(--mut)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#122244;border:1px solid var(--bd);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+.li small{display:block;color:var(--mut);font-size:12.5px}.li span{font-weight:600;white-space:nowrap}
+.empty{background:#e6eeff;color:#12203f;border-radius:14px;padding:22px;text-align:center}
+.empty small{color:#44557a}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{background:var(--pn);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px}
 summary{cursor:pointer;padding:13px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"▾";color:var(--mut)}details[open] summary::after{content:"▴"}
 details>div{padding:0 14px 14px}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--cd)}
+.item{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#122244}
 .item label{margin:0 0 2px}.full{grid-column:1/-1}
-.btn{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);font:inherit;cursor:pointer}
+.btn{width:100%;padding:13px;border:1px solid var(--bd);border-radius:12px;background:#122244;color:var(--tx);font:inherit;cursor:pointer;margin-top:8px;text-align:center;display:block;text-decoration:none}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.btn.d{color:#ff8b8b}
+.wa{background:#1fa855;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;text-decoration:none;white-space:nowrap}
+.wa.big{display:block;text-align:center;padding:13px;font-size:16px;margin:10px 0;border-radius:12px}
 .hint{font-size:12px;color:var(--mut);margin:8px 0}
 #resumo{background:var(--nv);border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:14px}
 #resumo div{display:flex;justify-content:space-between;padding:2px 0}
 #resumo .t{font-weight:700;border-top:1px solid var(--bd);margin-top:5px;padding-top:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--nv);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+.nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:6px 0;border-top:3px solid transparent}
+.nav button b{display:block;font-size:20px;font-weight:400}.nav button.on{color:#fff;border-color:var(--ac)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#fff;color:#111;padding:10px 16px;border-radius:20px;z-index:20;font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools .btn{width:auto;flex:1;min-width:130px;margin:0;padding:10px}
 .sheet{overflow-x:auto}
-.bar{max-width:794px;margin:0 auto 10px}
 /* documento */
-.paper{background:#fff;color:#111827;padding:40px 44px;font-size:14px;max-width:794px;margin:0 auto;border-radius:4px;min-width:0}
-.ph{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #0b2a5b}
-.brand{display:flex;gap:10px;align-items:center;color:#0b2a5b}.brand b{font-size:17px}
-.ct{text-align:right;font-size:12.5px;color:#4b5563;line-height:1.5}
-.tt{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 14px}
-.tt h2{margin:0;font-size:22px;letter-spacing:.1em;color:#0b2a5b}.tt span{color:#4b5563;font-size:13px}
-.kv{display:grid;grid-template-columns:100px 1fr;gap:4px 12px;font-size:13.5px;margin:0}.kv dt{color:#6b7280}.kv dd{margin:0}
-.paper h4{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin:22px 0 6px;font-weight:600}
+.paper{background:#fff;color:#222;padding:36px 40px;font-size:13.5px;max-width:794px;margin:0 auto;border-radius:4px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.logo{width:52px;height:52px;border-radius:12px;background:#0b2a5b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.ct{text-align:right;font-size:12.5px;line-height:1.5;color:#333}
+.ttl{text-align:center;font-size:22px;margin:30px 0 20px;color:#111}
+.bar{background:#ebedf0;font-weight:700;padding:7px 10px;border-radius:4px;margin:18px 0 8px;font-size:14.5px;color:#0b2a5b}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:5px 10px;margin:0 0 4px 4px}.kv dt{font-weight:700}.kv dd{margin:0}
 .paper table{width:100%;border-collapse:collapse}
-.paper th{font-size:12px;color:#6b7280;font-weight:600;border-bottom:1px solid #111827;padding:6px 4px;text-align:left}
-.paper td{padding:7px 4px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.paper th{background:#eef0f3;font-size:12.5px;color:#444;border:1px solid #ccd;padding:7px;text-align:left}
+.paper td{border:1px solid #d6d9df;padding:7px}
 .paper .n{text-align:right;white-space:nowrap}
-.tots{margin:12px 0 0 auto;width:min(340px,100%)}
-.tots td{border:0;padding:3px 4px}.tots .g td{border-top:2px solid #0b2a5b;padding-top:8px;font-size:16px;font-weight:700;color:#0b2a5b}
-.paper p{margin:4px 0}.sm{font-size:12.5px;color:#4b5563}
-.val{margin:20px 0;padding:14px 0;border-top:1px solid #111827;border-bottom:1px solid #111827;display:flex;justify-content:space-between;align-items:baseline}
-.val b{font-size:24px;color:#0b2a5b}
-.txt{font-size:15px;line-height:1.7;margin:16px 0}
-.sg{display:flex;gap:40px;margin-top:64px}.sg div{flex:1;border-top:1px solid #111827;padding-top:4px;text-align:center;font-size:12px;color:#4b5563}
-@media print{body{background:#fff}header,nav,.mv,.panel,.bar{display:none!important}.wrap{display:block;padding:0}.sheet{display:block!important}.paper{padding:0;max-width:none}}
+.tt{text-align:right;margin-top:6px;padding-top:8px;border-top:2px solid #666}.tt div{font-size:14px;margin-top:3px}.tt b{font-size:18px;color:#0b2a5b}
+.ob{border:1px solid #e0e2e6;border-radius:4px;padding:10px;background:#fcfcfc}
+.sg{display:flex;gap:40px;margin-top:60px}.sg div{flex:1;border-top:1px solid #333;padding-top:4px;text-align:center;font-size:12.5px;color:#444}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:11.5px;color:#777;display:flex;justify-content:space-between}
+@page{margin:12mm}
+@media print{body{background:#fff}.nav,.tools,.scr:not(#s-doc),#toast{display:none!important}#s-doc{display:block!important}.app{padding:0;max-width:none}.paper{padding:0}}
+@media(max-width:600px){.paper{padding:20px 16px}.kv{grid-template-columns:105px 1fr}}
 </style>
 </head>
 <body>
-<header>
-<svg width="36" height="36" viewBox="0 0 34 34"><path d="M3 31V14h8v17M11 31V4h10v27M21 31V10h10v21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
-<h1>Orçamentos e Recibos de Obra</h1>
-</header>
-<nav><button id="tO" class="on">Orçamento</button><button id="tR">Recibo</button></nav>
-<div class="mv"><button id="vE" class="on">Preencher</button><button id="vV">Ver documento</button></div>
+<div class="app">
 
-<div class="wrap">
-<div class="panel">
-<details open><summary>Seus dados</summary><div>
-<label>Nome</label><input id="eNome">
-<div class="row"><div><label>Telefone</label><input id="eTel" inputmode="tel"></div><div><label>Cidade / Endereço</label><input id="eEnd"></div></div>
-</div></details>
+<section id="s-home" class="scr">
+ <div class="hero"><h1>Orçamentos e Recibos de Obra</h1><p>Organize seus orçamentos, recibos e clientes de forma simples.</p></div>
+ <div id="banner"></div>
+ <div class="tabsr"><button class="on" onclick="newO()">Orçamentos</button><button onclick="newR()">Recibo</button><button data-go="cli">Clientes</button><button data-go="cfg">Preços</button></div>
+ <div class="grid">
+  <button class="card c1" onclick="newO()"><span class="i">🧮</span><span><b>Novo Orçamento</b><small>Crie um orçamento rapidamente</small></span><span class="go">›</span></button>
+  <button class="card c2" onclick="newR()"><span class="i">🧾</span><span><b>Novo Recibo</b><small>Registre um recibo de obra</small></span><span class="go">›</span></button>
+  <button class="card c3" data-go="cli"><span class="i">👥</span><span><b>Clientes</b><small>Cadastre e fale pelo WhatsApp</small></span><span class="go">›</span></button>
+  <button class="card c4" data-go="cfg"><span class="i">🏷️</span><span><b>Preços padrão</b><small>Diária, ajudante e alimentação</small></span><span class="go">›</span></button>
+ </div>
+ <div class="box"><h3>Resumo do Mês <input type="month" id="mes" style="width:auto"></h3>
+  <div class="stats"><div><b id="stO">0</b><span>Orçamentos</span></div><div><b id="stR">0</b><span>Recibos</span></div><div><b id="stV">R$ 0,00</b><span>Renda Total (recebido)</span></div></div></div>
+ <div class="box"><h3>Últimos Registros <a href="#" data-go="reg" style="color:#6aa2ff;font-size:14px;text-decoration:none" onclick="return false">Ver todos →</a></h3><div id="ult"></div></div>
+</section>
 
-<details open><summary>Cliente e documento</summary><div>
-<label>Nome do cliente</label><input id="cNome">
-<label>Telefone do cliente</label><input id="cTel" inputmode="tel">
-<div class="row"><div><label>Nº</label><input id="num" value="001"></div><div><label>Data</label><input id="data" type="date"></div></div>
-</div></details>
+<section id="s-orc" class="scr" hidden>
+ <h2 id="oTitle">Novo orçamento</h2>
+ <details open><summary>Cliente</summary><div>
+  <label>Cliente</label><select id="o_cid"></select>
+  <div id="o_new"><label>Nome do novo cliente</label><input id="o_nn"><label>WhatsApp (com DDD)</label><input id="o_nw" inputmode="tel"></div>
+  <div class="row"><div><label>Data</label><input id="o_data" type="date"></div><div><label>Status</label><select id="o_status"><option>Pendente</option><option>Aprovado</option><option>Recusado</option></select></div></div>
+ </div></details>
+ <details open><summary>Obra</summary><div>
+  <label>Qual a obra / serviço</label><textarea id="o_obra" rows="2" placeholder="Ex.: reforma do banheiro, troca de piso, azulejo e box"></textarea>
+  <label>Local da obra</label><input id="o_local" placeholder="Rua, número, bairro">
+ </div></details>
+ <details><summary>Mão de obra</summary><div>
+  <label>Modalidade</label><select id="o_tipoMo"><option value="E">Empreitada (preço fechado)</option><option value="D">Diária</option></select>
+  <div class="row"><div><label id="o_lmo">Valor da empreitada (R$)</label><input id="o_vmo" type="number" min="0" step="0.01" inputmode="decimal"></div><div><label>Dias de trabalho</label><input id="o_dias" type="number" min="1" step="1" inputmode="numeric"></div></div>
+ </div></details>
+ <details><summary>Ajudante</summary><div><div class="row"><div><label>Qtd. de ajudantes</label><input id="o_qaj" type="number" min="0" step="1" inputmode="numeric"></div><div><label>Diária do ajudante (R$)</label><input id="o_vaj" type="number" min="0" step="0.01" inputmode="decimal"></div></div></div></details>
+ <details><summary>Alimentação</summary><div>
+  <label>Como fica</label><select id="o_alm"><option value="C">Cliente fornece (sem custo no valor)</option><option value="P">Por conta do profissional (somar no valor)</option><option value="A">Mostrar as duas opções de valor</option></select>
+  <label>Alimentação por pessoa / dia (R$)</label><input id="o_vali" type="number" min="0" step="0.01" inputmode="decimal">
+ </div></details>
+ <details><summary>Materiais</summary><div>
+  <label>Quem compra</label><select id="o_mm"><option value="C">Cliente compra (lista só de referência)</option><option value="P">Profissional compra (somar no valor)</option></select>
+  <p class="hint">Ex.: 500 tijolos por R$ 300 → quantidade 500, valor 300, "Total da quantidade". Cimento, 5 sacos a R$ 60 cada → valor 60, "Preço de cada unidade".</p>
+  <datalist id="unids"><option value="un"><option value="carrada"><option value="milheiro"><option value="saco"><option value="m³"><option value="m²"><option value="kg"><option value="lata"><option value="barra"><option value="metro"></datalist>
+  <div id="itens"></div><button class="btn" onclick="addI()">+ Adicionar material</button>
+ </div></details>
+ <details><summary>Condições e resumo</summary><div>
+  <div class="row"><div><label>Desconto (R$)</label><input id="o_desc" type="number" min="0" step="0.01" inputmode="decimal"></div><div><label>Validade (dias)</label><input id="o_val" type="number" min="1" inputmode="numeric"></div></div>
+  <label>Pagamento</label><input id="o_cond"><label>Observações</label><textarea id="o_obs" rows="2"></textarea>
+  <label>Resumo dos valores</label><div id="resumo"></div>
+ </div></details>
+ <button class="btn p" onclick="saveO()">Gerar orçamento (e recibo automático)</button>
+ <button class="btn" data-go="home">Cancelar</button>
+</section>
 
-<details class="o" open><summary>Obra</summary><div>
-<label>Qual a obra / serviço</label><textarea id="obra" rows="2" placeholder="Ex.: reforma do banheiro, troca de piso, azulejo e box"></textarea>
-<label>Local da obra</label><input id="local" placeholder="Rua, número, bairro">
-</div></details>
+<section id="s-rec" class="scr" hidden>
+ <h2 id="rTitle">Novo recibo</h2>
+ <div class="box">
+  <label>Cliente</label><select id="r_cid"></select>
+  <label>Valor (R$)</label><input id="r_valor" type="number" min="0" step="0.01" inputmode="decimal">
+  <label>Referente a</label><textarea id="r_ref" rows="2" placeholder="Ex.: 1ª parcela da reforma do banheiro"></textarea>
+  <div class="row"><div><label>Forma de pagamento</label><select id="r_forma"><option>PIX</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>Cheque</option></select></div><div><label>Status</label><select id="r_status"><option>Pendente</option><option>Recebido</option></select></div></div>
+  <label>Data</label><input id="r_data" type="date">
+ </div>
+ <button class="btn p" onclick="saveR()">Salvar recibo</button>
+ <button class="btn" onclick="back()">Cancelar</button>
+</section>
 
-<details class="o"><summary>Mão de obra</summary><div>
-<label>Modalidade</label>
-<select id="tipo"><option value="E">Empreitada (preço fechado)</option><option value="D">Diária</option></select>
-<div class="row"><div><label id="lMo">Valor da empreitada (R$)</label><input id="vmo" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div><div><label>Dias de trabalho</label><input id="dias" type="number" min="1" step="1" inputmode="numeric" value="1"></div></div>
-</div></details>
+<section id="s-cli" class="scr" hidden>
+ <h2>Clientes</h2><div id="cliList"></div>
+ <button class="btn p" onclick="newC()">+ Novo cliente</button>
+</section>
 
-<details class="o"><summary>Ajudante</summary><div>
-<div class="row"><div><label>Qtd. de ajudantes</label><input id="qaj" type="number" min="0" step="1" inputmode="numeric" value="0"></div><div><label>Diária do ajudante (R$)</label><input id="vaj" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div></div>
-</div></details>
+<section id="s-cf" class="scr" hidden>
+ <h2 id="cfTitle">Novo cliente</h2>
+ <div class="box"><label>Nome</label><input id="cf_n"><label>WhatsApp (com DDD)</label><input id="cf_t" inputmode="tel" placeholder="(85) 99999-9999"><label>Endereço</label><input id="cf_e"></div>
+ <button class="btn p" onclick="saveC()">Salvar cliente</button>
+ <button class="btn d" id="cf_del" onclick="delC()">Excluir cliente</button>
+ <button class="btn" onclick="back()">Cancelar</button>
+</section>
 
-<details class="o"><summary>Alimentação</summary><div>
-<label>Como fica</label>
-<select id="alm"><option value="C">Cliente fornece (sem custo no valor)</option><option value="P">Por conta do profissional (somar no valor)</option><option value="A">Mostrar as duas opções de valor</option></select>
-<label>Alimentação por pessoa / dia (R$)</label><input id="vali" type="number" min="0" step="0.01" inputmode="decimal" value="0">
-</div></details>
+<section id="s-fic" class="scr" hidden>
+ <div id="ficHead"></div>
+ <button class="btn" onclick="editC()">Editar cliente</button>
+ <h3>Orçamentos</h3><div id="ficO"></div><button class="btn" onclick="newO(cliId)">+ Novo orçamento</button>
+ <h3>Recibos</h3><div id="ficR"></div><button class="btn" onclick="newR(cliId)">+ Novo recibo</button>
+ <button class="btn" data-go="cli">Voltar aos clientes</button>
+</section>
 
-<details class="o"><summary>Materiais</summary><div>
-<label>Quem compra</label>
-<select id="mm"><option value="C">Cliente compra (lista só de referência)</option><option value="P">Profissional compra (somar no valor)</option></select>
-<p class="hint">Ex.: 500 tijolos por R$ 300 → quantidade 500, valor 300, "Total da quantidade". Cimento, 5 sacos a R$ 60 cada → valor 60, "Preço de cada unidade".</p>
-<datalist id="unids"><option value="un"><option value="carrada"><option value="milheiro"><option value="saco"><option value="m³"><option value="m²"><option value="kg"><option value="lata"><option value="barra"><option value="metro"></datalist>
-<div id="itens"></div>
-<button class="btn" id="addI">+ Adicionar material</button>
-</div></details>
+<section id="s-reg" class="scr" hidden>
+ <h2>Registros</h2>
+ <select id="regF"><option value="">Todos</option><option value="O">Orçamentos</option><option value="R">Recibos</option></select>
+ <div id="regList" style="margin-top:10px"></div>
+</section>
 
-<details class="o"><summary>Condições e resumo</summary><div>
-<div class="row"><div><label>Desconto (R$)</label><input id="desc" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div><div><label>Validade (dias)</label><input id="val" type="number" min="1" inputmode="numeric" value="15"></div></div>
-<label>Pagamento</label><input id="cond" value="50% no início e 50% na entrega">
-<label>Resumo dos valores</label><div id="resumo"></div>
-</div></details>
+<section id="s-doc" class="scr" hidden>
+ <div class="tools"><button class="btn" onclick="back()">‹ Voltar</button><button class="btn p" onclick="window.print()">Imprimir / PDF</button><a class="btn" id="dWa" target="_blank" rel="noopener">WhatsApp</a><button class="btn" onclick="editD()">Editar</button><button class="btn d" onclick="delD()">Excluir</button></div>
+ <div class="sheet"><div class="paper" id="paper"></div></div>
+</section>
 
-<details class="r" hidden open><summary>Recibo</summary><div>
-<label>Valor recebido (R$)</label><input id="rv" type="number" min="0" step="0.01" inputmode="decimal" value="0">
-<label>Referente a</label><textarea id="rref" rows="2" placeholder="Ex.: 1ª parcela da reforma do banheiro"></textarea>
-<label>Forma de pagamento</label>
-<select id="rfp"><option>Dinheiro</option><option>PIX</option><option>Cartão</option><option>Transferência</option><option>Cheque</option></select>
-</div></details>
+<section id="s-cfg" class="scr" hidden>
+ <h2>Configurações</h2>
+ <div class="box"><h3>Seus dados (aparecem nos documentos)</h3>
+  <label>Nome</label><input id="c_nome"><label>Telefone / WhatsApp</label><input id="c_tel" inputmode="tel"><label>Cidade / Endereço</label><input id="c_end"></div>
+ <div class="box"><h3>Preços padrão</h3>
+  <label>Diária do profissional (R$)</label><input id="c_diaria" type="number" min="0" step="0.01" inputmode="decimal">
+  <label>Diária do ajudante (R$)</label><input id="c_ajud" type="number" min="0" step="0.01" inputmode="decimal">
+  <label>Alimentação por pessoa / dia (R$)</label><input id="c_alim" type="number" min="0" step="0.01" inputmode="decimal">
+  <label>Pagamento padrão</label><input id="c_cond"><label>Validade padrão (dias)</label><input id="c_valid" type="number" min="1" inputmode="numeric"></div>
+ <button class="btn p" onclick="saveCfg()">Salvar</button>
+</section>
 
-<details open><summary>Observações</summary><div><textarea id="obs" rows="2"></textarea>
-<p class="hint">Para PDF: em "Ver documento", toque em "Imprimir / Salvar PDF" e escolha "Salvar como PDF". Seus dados ficam guardados neste aparelho.</p></div></details>
+<section id="s-sobre" class="scr" hidden>
+ <h2>Sobre</h2>
+ <div class="box"><p>Orçamentos e Recibos de Obra. Cada orçamento gera um recibo automático na ficha do cliente.</p>
+ <p class="mut">Os dados ficam guardados neste aparelho. Se limpar os dados do navegador ou trocar de celular, eles não vão junto.</p></div>
+</section>
 </div>
 
-<div class="sheet"><div class="bar"><button class="btn" id="pr">Imprimir / Salvar PDF</button></div><div class="paper" id="doc"></div></div>
+<div class="nav">
+ <button data-go="home" class="on"><b>🏠</b>Início</button><button data-go="reg"><b>📋</b>Registros</button><button data-go="cfg"><b>⚙️</b>Configurações</button><button data-go="sobre"><b>ℹ️</b>Sobre</button>
 </div>
+<div id="toast" hidden></div>
 
 <script>
-var mode='O',items=[{d:'',q:1,v:0}];
 var $=function(i){return document.getElementById(i)};
-var brl=function(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
-var num=function(i){return Math.max(0,parseFloat($(i).value)||0)};
+var brl=function(n){return (+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var br=function(s){return esc(s).replace(/\n/g,'<br>')};
+var pad=function(n,l){return String(n).padStart(l,'0')};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)};
 var lt=function(i){return i.m==='U'?(+i.q||0)*(+i.v||0):(+i.v||0)};
 var U=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
 var D=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
@@ -153,73 +226,131 @@ function extenso(v){v=Math.round(v*100)/100;var r=Math.floor(v),c=Math.round((v-
  if(r)o.push(inteiro(r)+(r===1?' real':(r%1e6===0?' de reais':' reais')));
  if(c)o.push(inteiro(c)+(c===1?' centavo':' centavos'));return o.length?o.join(' e '):'zero real'}
 function fdata(s){if(!s)return'';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1,2)+'-'+pad(d.getDate(),2)}
+function addDias(s,n){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+(+n||0));return d.getFullYear()+'-'+pad(d.getMonth()+1,2)+'-'+pad(d.getDate(),2)}
+function waLink(n,t){var d=(n||'').replace(/\D/g,'');if(d&&d.length<=11)d='55'+d;return 'https://wa.me/'+d+(t?'?text='+encodeURIComponent(t):'')}
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;setTimeout(function(){t.hidden=true},2200)}
 
-var campos=['eNome','eTel','eEnd'];
-function salvar(){try{var o={};campos.forEach(function(k){o[k]=$(k).value});localStorage.setItem('ob_emissor',JSON.stringify(o));localStorage.setItem('ob_num',$('num').value)}catch(e){}}
-function carregar(){try{var o=JSON.parse(localStorage.getItem('ob_emissor')||'{}');campos.forEach(function(k){if(o[k])$(k).value=o[k]});var n=localStorage.getItem('ob_num');if(n)$('num').value=n}catch(e){}}
+var db={cfg:{},cli:[],docs:[],seq:{}},sc=['home'],prevS=['home'],cur={items:[]},pre={},editing=null,cliId=null,docId=null,editC_=null;
+function load(){try{var s=localStorage.getItem('ob_db');if(s){var o=JSON.parse(s);db.cfg=o.cfg||{};db.cli=o.cli||[];db.docs=o.docs||[];db.seq=o.seq||{}}}catch(e){}}
+function save(){try{localStorage.setItem('ob_db',JSON.stringify(db))}catch(e){toast('Não foi possível salvar neste aparelho')}}
+function cli(id){return db.cli.find(function(c){return c.id===id})||{nome:'—',tel:'',end:''}}
+function nextNum(t,d){var y=(d||today()).slice(0,4),k=t+y;db.seq[k]=(db.seq[k]||0)+1;return (t==='O'?'ORC':'REC')+'-'+y+'-'+pad(db.seq[k],5)}
 
-function renderItens(){var h='';items.forEach(function(it,i){var a=' data-i="'+i+'"';h+='<div class="item"><div class="full"><label>Material</label><input placeholder="Ex.: tijolo, areia, cimento" value="'+esc(it.d)+'"'+a+' data-f="d"></div><div><label>Quantidade</label><input type="number" min="0" step="any" inputmode="decimal" value="'+it.q+'"'+a+' data-f="q"></div><div><label>Unidade</label><input list="unids" placeholder="Ex.: carrada, saco" value="'+esc(it.u||'')+'"'+a+' data-f="u"></div><div><label>Valor (R$)</label><input type="number" min="0" step="0.01" inputmode="decimal" value="'+it.v+'"'+a+' data-f="v"></div><div><label>Esse valor é</label><select'+a+' data-f="m"><option value="T">Total da quantidade</option><option value="U"'+(it.m==='U'?' selected':'')+'>Preço de cada unidade</option></select></div><button class="btn full" data-x="'+i+'">Remover material</button></div>'});$('itens').innerHTML=h}
+/* cálculo */
+function calc(o){var dias=Math.max(1,+o.dias||1),dia=o.tipoMo==='D',qaj=Math.floor(+o.qaj||0),vmo=+o.vmo||0;
+ var mo=dia?vmo*dias:vmo,aj=qaj*(+o.vaj||0)*dias,al=(+o.vali||0)*(1+qaj)*dias,mat=0;
+ (o.items||[]).forEach(function(i){mat+=lt(i)});
+ var matP=o.mm==='P',base=mo+aj+(matP?mat:0),d=+o.desc||0;
+ return{dias:dias,dia:dia,qaj:qaj,mo:mo,aj:aj,al:al,mat:mat,matP:matP,d:d,semAl:Math.max(0,base-d),comAl:Math.max(0,base+al-d)}}
+function totalOf(o,c){return o.alm==='P'?c.comAl:c.semAl}
 
-var LOGO='<svg width="30" height="30" viewBox="0 0 34 34"><path d="M3 31V14h8v17M11 31V4h10v27M21 31V10h10v21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
-function cab(t){return '<div class="ph"><div class="brand">'+LOGO+'<b>'+esc($('eNome').value||'Seu nome')+'</b></div><div class="ct">'+esc($('eTel').value)+'<br>'+esc($('eEnd').value)+'</div></div><div class="tt"><h2>'+t+'</h2><span>Nº '+esc($('num').value)+' · '+fdata($('data').value)+'</span></div>'}
-function kv(r){var h='<dl class="kv">';r.forEach(function(x){if(x[1])h+='<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'});return h+'</dl>'}
-function tr(a,b,c){return '<tr><td>'+a+'</td><td class="sm">'+b+'</td><td class="n">'+c+'</td></tr>'}
-function tot(a,b,g){return '<tr'+(g?' class="g"':'')+'><td>'+a+'</td><td class="n">'+b+'</td></tr>'}
+/* navegação */
+var R={home:rHome,cli:rCli,fic:rFic,cf:rCf,orc:rOrc,rec:rRec,doc:rDoc,reg:rReg,cfg:rCfg,sobre:function(){}};
+function go(n,a){prevS=sc;sc=[n,a];document.querySelectorAll('.scr').forEach(function(e){e.hidden=e.id!=='s-'+n});
+ document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===n)});R[n](a);window.scrollTo(0,0)}
+function back(){var p=prevS;if(['home','fic','reg','cli'].indexOf(p[0])<0)p=['home'];go(p[0],p[1])}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go,t.dataset.a)}});
+function newO(c){pre={cid:c||''};go('orc')}function newR(c){pre={cid:c||''};go('rec')}
 
-function render(){
- var h='';
- $('lMo').textContent=$('tipo').value==='D'?'Valor da diária (R$)':'Valor da empreitada (R$)';
- if(mode==='O'){
-  var dias=Math.max(1,num('dias')),dia=$('tipo').value==='D',vmo=num('vmo'),qaj=Math.floor(num('qaj')),vaj=num('vaj'),vali=num('vali');
-  var mo=dia?vmo*dias:vmo,aj=qaj*vaj*dias,al=vali*(1+qaj)*dias,mat=0;
-  items.forEach(function(i){mat+=lt(i)});
-  var matP=$('mm').value==='P',base=mo+aj+(matP?mat:0),d=num('desc'),am=$('alm').value;
-  var semAl=Math.max(0,base-d),comAl=Math.max(0,base+al-d);
-  var R=function(a,b,t){return '<div'+(t?' class="t"':'')+'><span>'+a+'</span><span>'+brl(b)+'</span></div>'};
-  $('resumo').innerHTML=R('Mão de obra',mo)+(qaj?R('Ajudante',aj):'')+(matP?R('Materiais',mat):'')+R('Alimentação (se por conta dele)',al)+(d?R('Desconto',-d):'')+R('Total sem alimentação',semAl,1)+R('Total com alimentação',comAl,1);
-  h=cab('ORÇAMENTO')+kv([['Cliente',esc($('cNome').value)+($('cTel').value?' · '+esc($('cTel').value):'')],['Obra',br($('obra').value)],['Local',esc($('local').value)],['Modalidade',(dia?'Diária':'Empreitada')+' · prazo de '+dias+(dias>1?' dias':' dia')+' de trabalho']]);
-  h+='<h4>Composição do valor</h4><table><tr><th>Item</th><th>Detalhe</th><th class="n">Valor</th></tr>'+tr('Mão de obra',dia?dias+' × '+brl(vmo):'Empreitada (preço fechado)',brl(mo));
-  if(qaj>0)h+=tr('Ajudante',qaj+' × '+dias+' dia(s) × '+brl(vaj),brl(aj));
-  if(matP&&mat>0)h+=tr('Materiais','Por conta do profissional',brl(mat));
-  if(am==='P')h+=tr('Alimentação',(1+qaj)+' pessoa(s) × '+dias+' dia(s) × '+brl(vali),brl(al));
-  h+='</table>';
-  if(items.some(function(i){return i.d})){
-   h+='<h4>Materiais '+(matP?'(inclusos no valor)':'(fornecidos pelo cliente)')+'</h4><table><tr><th>Material</th><th class="n">Quantidade</th>'+(matP?'<th class="n">Valor</th>':'')+'</tr>';
-   items.forEach(function(i){if(i.d)h+='<tr><td>'+esc(i.d)+'</td><td class="n">'+(+i.q||0)+(i.u?' '+esc(i.u):'')+'</td>'+(matP?'<td class="n">'+brl(lt(i))+'</td>':'')+'</tr>'});
-   h+='</table>'}
-  h+='<table class="tots">'+(d?tot('Desconto','− '+brl(d)):'');
-  if(am==='A')h+=tot('Total sem alimentação',brl(semAl),1)+tot('Total com alimentação',brl(comAl),1);
-  else h+=tot('Valor total',brl(am==='P'?comAl:semAl),1);
-  h+='</table><p class="sm" style="text-align:right">'+(am==='A'?'Alimentação na segunda opção: por conta do profissional (+ '+brl(al)+').':am==='P'?'Alimentação por conta do profissional.':'Alimentação por conta do cliente.')+'</p>';
-  h+='<h4>Condições</h4>'+kv([['Pagamento',esc($('cond').value)],['Validade',Math.max(1,num('val'))+' dias']]);
-  if($('obs').value)h+='<h4>Observações</h4><p class="sm">'+br($('obs').value)+'</p>';
-  h+='<div class="sg"><div>'+esc($('eNome').value||'Prestador')+'</div><div>'+esc($('cNome').value||'Cliente')+'</div></div>';
- }else{
-  var v=num('rv');
-  h=cab('RECIBO')+'<div class="val"><span>Valor recebido</span><b>'+brl(v)+'</b></div>'+
-  '<p class="txt">Recebi de <b>'+esc($('cNome').value||'__________')+'</b> a importância de '+brl(v)+' ('+esc(extenso(v))+'), referente a '+esc($('rref').value||'__________')+'.</p>'+
-  kv([['Pagamento',esc($('rfp').value)],['Data',fdata($('data').value)]])+
-  '<p class="txt">Por ser verdade, firmo o presente recibo, dando plena quitação do valor acima.</p>';
-  if($('obs').value)h+='<p class="sm">'+br($('obs').value)+'</p>';
-  h+='<div class="sg"><div>'+esc($('eNome').value||'Assinatura')+'</div></div>';
- }
- $('doc').innerHTML=h;salvar();
-}
+/* início */
+function li(d){var c=cli(d.cid),v=d.tipo==='O'?totalOf(d,calc(d)):d.valor;return '<div class="li" data-go="doc" data-a="'+d.id+'"><div><b>'+(d.tipo==='O'?'Orçamento ':'Recibo ')+esc(d.num)+'</b><small>'+esc(c.nome)+' · '+fdata(d.data)+' · '+esc(d.status||'')+'</small></div><span>'+brl(v)+'</span></div>'}
+var EMPTY='<div class="empty"><b>Nenhum registro ainda</b><br><small>Comece criando um orçamento ou recibo!</small></div>';
+function rHome(){var m=$('mes').value,O=0,Rr=0,v=0;
+ db.docs.forEach(function(d){if((d.data||'').slice(0,7)!==m)return;if(d.tipo==='O')O++;else{Rr++;if(d.status==='Recebido')v+=+d.valor||0}});
+ $('stO').textContent=O;$('stR').textContent=Rr;$('stV').textContent=brl(v);
+ $('ult').innerHTML=db.docs.length?db.docs.slice().reverse().slice(0,5).map(li).join(''):EMPTY;
+ $('banner').innerHTML=db.cfg.nome?'':'<div class="box" data-go="cfg" style="cursor:pointer">👷 Cadastre seus dados em <b>Configurações</b> para aparecerem nos orçamentos e recibos.</div>'}
+function rReg(){var f=$('regF').value,l=db.docs.slice().reverse().filter(function(d){return !f||d.tipo===f});$('regList').innerHTML=l.length?l.map(li).join(''):EMPTY}
+$('regF').onchange=rReg;$('mes').onchange=rHome;
 
-function setMode(m){mode=m;$('tO').className=m==='O'?'on':'';$('tR').className=m==='R'?'on':'';
- document.querySelectorAll('.o').forEach(function(e){e.hidden=m!=='O'});
- document.querySelectorAll('.r').forEach(function(e){e.hidden=m!=='R'});render()}
-function ver(v){document.body.classList.toggle('ver',v);$('vE').className=v?'':'on';$('vV').className=v?'on':'';window.scrollTo(0,0)}
-$('tO').onclick=function(){setMode('O')};$('tR').onclick=function(){setMode('R')};
-$('vE').onclick=function(){ver(false)};$('vV').onclick=function(){ver(true)};
-$('addI').onclick=function(){items.push({d:'',q:1,v:0});renderItens();render()};
-$('itens').addEventListener('input',function(e){var t=e.target,i=t.dataset.i;if(i==null)return;var f=t.dataset.f;items[i][f]=(f==='d'||f==='u'||f==='m')?t.value:parseFloat(t.value)||0;render()});
-$('itens').addEventListener('click',function(e){var x=e.target.dataset.x;if(x==null)return;items.splice(+x,1);if(!items.length)items.push({d:'',q:1,v:0});renderItens();render()});
-document.querySelectorAll('.panel input,.panel textarea,.panel select').forEach(function(el){if(!el.dataset.i)el.addEventListener('input',render)});
-$('data').value=new Date().toISOString().slice(0,10);
-$('pr').onclick=function(){window.print()};
+/* clientes */
+function rCli(){$('cliList').innerHTML=db.cli.length?db.cli.map(function(c){return '<div class="li" data-go="fic" data-a="'+c.id+'"><div><b>'+esc(c.nome)+'</b><small>'+esc(c.tel)+'</small></div>'+(c.tel?'<a class="wa" href="'+waLink(c.tel)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a>':'')+'</div>'}).join(''):'<div class="empty"><b>Nenhum cliente</b><br><small>Toque em "Novo cliente".</small></div>'}
+function rFic(id){cliId=id;var c=cli(id);
+ $('ficHead').innerHTML='<h2>'+esc(c.nome)+'</h2><p class="mut">'+esc(c.tel)+(c.end?'<br>'+esc(c.end):'')+'</p>'+(c.tel?'<a class="wa big" href="'+waLink(c.tel)+'" target="_blank" rel="noopener">Chamar no WhatsApp</a>':'<p class="mut">Cadastre o WhatsApp em "Editar cliente".</p>');
+ var o=db.docs.filter(function(d){return d.cid===id&&d.tipo==='O'}).reverse(),r=db.docs.filter(function(d){return d.cid===id&&d.tipo==='R'}).reverse();
+ $('ficO').innerHTML=o.map(li).join('')||'<p class="mut">Nenhum orçamento.</p>';$('ficR').innerHTML=r.map(li).join('')||'<p class="mut">Nenhum recibo.</p>'}
+function newC(){editC_=null;go('cf')}function editC(){editC_=cliId;go('cf')}
+function rCf(){var c=editC_?cli(editC_):{nome:'',tel:'',end:''};$('cfTitle').textContent=editC_?'Editar cliente':'Novo cliente';$('cf_n').value=c.nome;$('cf_t').value=c.tel;$('cf_e').value=c.end||'';$('cf_del').hidden=!editC_}
+function saveC(){var n=$('cf_n').value.trim();if(!n){toast('Informe o nome');return}
+ var c=editC_?db.cli.find(function(x){return x.id===editC_}):{id:uid()};c.nome=n;c.tel=$('cf_t').value.trim();c.end=$('cf_e').value.trim();if(!editC_)db.cli.push(c);save();toast('Cliente salvo');go('fic',c.id)}
+function delC(){if(!confirm('Excluir o cliente e todos os registros dele?'))return;db.docs=db.docs.filter(function(d){return d.cid!==editC_});db.cli=db.cli.filter(function(c){return c.id!==editC_});save();go('cli')}
+
+/* orçamento */
+var F=['obra','local','tipoMo','vmo','dias','qaj','vaj','alm','vali','mm','desc','val','cond','obs','data','status'];
+function opts(sel,v,first){sel.innerHTML=(first?'<option value="">'+first+'</option>':'')+db.cli.map(function(c){return '<option value="'+c.id+'">'+esc(c.nome)+'</option>'}).join('');sel.value=v||''}
+function rOrc(){var ex=pre.id?db.docs.find(function(d){return d.id===pre.id}):null;editing=ex?ex.id:null;
+ var g=db.cfg,o=ex||{data:today(),obra:'',local:'',tipoMo:'E',vmo:0,dias:1,qaj:0,vaj:g.ajud||0,alm:'C',vali:g.alim||0,mm:'C',desc:0,val:g.valid||15,cond:g.cond||'50% na aprovação e 50% na entrega',obs:'',status:'Pendente',cid:pre.cid||''};
+ cur.items=JSON.parse(JSON.stringify(o.items&&o.items.length?o.items:[{d:'',q:1,v:0}]));
+ opts($('o_cid'),o.cid,'+ Novo cliente (preencher abaixo)');F.forEach(function(k){$('o_'+k).value=o[k]});
+ $('o_nn').value='';$('o_nw').value='';$('o_new').hidden=!!$('o_cid').value;$('oTitle').textContent=ex?'Editar orçamento':'Novo orçamento';pre={};renderItens();resumo()}
+function renderItens(){var h='';cur.items.forEach(function(it,i){var a=' data-i="'+i+'"';h+='<div class="item"><div class="full"><label>Material</label><input placeholder="Ex.: tijolo, areia, cimento" value="'+esc(it.d)+'"'+a+' data-f="d"></div><div><label>Quantidade</label><input type="number" min="0" step="any" inputmode="decimal" value="'+it.q+'"'+a+' data-f="q"></div><div><label>Unidade</label><input list="unids" placeholder="Ex.: carrada, saco" value="'+esc(it.u||'')+'"'+a+' data-f="u"></div><div><label>Valor (R$)</label><input type="number" min="0" step="0.01" inputmode="decimal" value="'+it.v+'"'+a+' data-f="v"></div><div><label>Esse valor é</label><select'+a+' data-f="m"><option value="T">Total da quantidade</option><option value="U"'+(it.m==='U'?' selected':'')+'>Preço de cada unidade</option></select></div><button class="btn full" onclick="delI('+i+')">Remover material</button></div>'});$('itens').innerHTML=h}
+function addI(){cur.items.push({d:'',q:1,v:0});renderItens()}
+function delI(i){cur.items.splice(i,1);if(!cur.items.length)cur.items.push({d:'',q:1,v:0});renderItens();resumo()}
+function readF(){var o={};F.forEach(function(k){o[k]=$('o_'+k).value});o.cid=$('o_cid').value;o.items=cur.items;return o}
+function resumo(){var o=readF(),c=calc(o);$('o_lmo').textContent=o.tipoMo==='D'?'Valor da diária (R$)':'Valor da empreitada (R$)';
+ var r=function(a,b,t){return '<div'+(t?' class="t"':'')+'><span>'+a+'</span><span>'+brl(b)+'</span></div>'};
+ $('resumo').innerHTML=r('Mão de obra',c.mo)+(c.qaj?r('Ajudante',c.aj):'')+(c.matP?r('Materiais',c.mat):'')+r('Alimentação (se por conta dele)',c.al)+(c.d?r('Desconto',-c.d):'')+r('Total sem alimentação',c.semAl,1)+r('Total com alimentação',c.comAl,1)}
+$('s-orc').addEventListener('input',function(e){var t=e.target;
+ if(t.dataset.i!=null){var f=t.dataset.f;cur.items[t.dataset.i][f]=(f==='d'||f==='u'||f==='m')?t.value:parseFloat(t.value)||0}
+ else if(t.id==='o_cid')$('o_new').hidden=!!t.value;
+ else if(t.id==='o_tipoMo'&&t.value==='D'&&!(+$('o_vmo').value)&&db.cfg.diaria)$('o_vmo').value=db.cfg.diaria;
+ resumo()});
+function saveO(){var o=readF(),cid=o.cid;
+ if(!cid){var nm=$('o_nn').value.trim();if(!nm){toast('Escolha ou informe o cliente');return}var c={id:uid(),nome:nm,tel:$('o_nw').value.trim(),end:''};db.cli.push(c);cid=c.id}
+ o.cid=cid;o.items=cur.items.filter(function(i){return i.d});o.data=o.data||today();
+ var ex=editing?db.docs.find(function(d){return d.id===editing}):null;
+ if(ex)Object.assign(ex,o);else{o.id=uid();o.tipo='O';o.num=nextNum('O',o.data);db.docs.push(o);ex=o}
+ var tv=totalOf(ex,calc(ex)),ref='Orçamento '+ex.num+(ex.obra?' – '+ex.obra.split('\n')[0]:''),r=db.docs.find(function(d){return d.tipo==='R'&&d.oid===ex.id});
+ if(!r)db.docs.push({id:uid(),tipo:'R',num:nextNum('R',ex.data),oid:ex.id,cid:cid,data:ex.data,valor:tv,ref:ref,forma:'PIX',status:'Pendente'});
+ else if(r.status==='Pendente'){r.valor=tv;r.ref=ref;r.cid=cid}
+ save();toast('Orçamento e recibo gerados');go('doc',ex.id)}
+
+/* recibo */
+function rRec(){var ex=pre.id?db.docs.find(function(d){return d.id===pre.id}):null;editing=ex?ex.id:null;
+ var o=ex||{cid:pre.cid||'',valor:0,ref:'',forma:'PIX',status:'Pendente',data:today()};opts($('r_cid'),o.cid,'Selecione o cliente');
+ $('r_valor').value=o.valor;$('r_ref').value=o.ref;$('r_forma').value=o.forma;$('r_status').value=o.status;$('r_data').value=o.data;$('rTitle').textContent=ex?'Editar recibo':'Novo recibo';pre={}}
+function saveR(){var cid=$('r_cid').value;if(!cid){toast('Selecione o cliente');return}
+ var ex=editing?db.docs.find(function(d){return d.id===editing}):null,v={cid:cid,valor:+$('r_valor').value||0,ref:$('r_ref').value,forma:$('r_forma').value,status:$('r_status').value,data:$('r_data').value||today()};
+ if(ex)Object.assign(ex,v);else{v.id=uid();v.tipo='R';v.num=nextNum('R',v.data);db.docs.push(v);ex=v}save();go('doc',ex.id)}
+
+/* documento */
+function ini(n){return n.trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()||'•'}
+function hdr(){var c=db.cfg,n=c.nome||'Seu nome';return '<div class="ph"><div class="logo">'+esc(ini(n))+'</div><div class="ct"><b>'+esc(n)+'</b><br>'+esc(c.tel||'')+'<br>'+esc(c.end||'')+'</div></div>'}
+function kv(t,r){var h='<div class="bar">'+t+'</div><dl class="kv">';r.forEach(function(x){h+='<dt>'+x[0]+':</dt><dd>'+(x[1]||'—')+'</dd>'});return h+'</dl>'}
+function sig(a,b){return '<div class="sg"><div>'+esc(a)+'</div>'+(b?'<div>'+esc(b)+'</div>':'')+'</div>'}
+function foot(){var c=db.cfg;return '<div class="foot"><span>'+esc(c.nome||'')+'</span><span>'+esc(c.tel||'')+'</span></div>'}
+function rDoc(id){docId=id;var d=db.docs.find(function(x){return x.id===id});if(!d){go('home');return}var cl=cli(d.cid),h,txt;
+ var cdados=kv('Dados do Cliente',[['Cliente',esc(cl.nome)],['Telefone',esc(cl.tel)],['Endereço',esc(cl.end)]]);
+ if(d.tipo==='O'){var c=calc(d),am=d.alm,rows=[];
+  rows.push([c.dia?'Mão de obra (diária)':'Mão de obra (empreitada)',c.dia?c.dias:1,+d.vmo||0,c.mo]);
+  if(c.qaj)rows.push(['Ajudante (diária)',c.qaj*c.dias,+d.vaj||0,c.aj]);
+  if(c.matP)(d.items||[]).forEach(function(i){if(i.d){var q=+i.q||0;rows.push([esc(i.d),q+(i.u?' '+esc(i.u):''),q?lt(i)/q:lt(i),lt(i)])}});
+  if(am!=='C')rows.push(['Alimentação'+(am==='A'?' (opcional)':''),(1+c.qaj)*c.dias,+d.vali||0,c.al]);
+  h=hdr()+'<h2 class="ttl">ORÇAMENTO Nº '+esc(d.num)+'</h2>'+cdados+
+  kv('Detalhes do Orçamento',[['Data de criação',fdata(d.data)],['Validade',fdata(addDias(d.data,d.val))],['Status',esc(d.status)],['Modalidade',c.dia?'Diária':'Empreitada (preço fechado)'],['Prazo',c.dias+(c.dias>1?' dias':' dia')+' de trabalho']])+
+  kv('Obra',[['Obra',br(d.obra)],['Local',esc(d.local)]])+
+  '<div class="bar">Itens do Orçamento</div><table><tr><th>Descrição</th><th class="n">Qtde.</th><th class="n">Preço unit.</th><th class="n">Subtotal</th></tr>'+
+  rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+brl(r[2])+'</td><td class="n">'+brl(r[3])+'</td></tr>'}).join('')+'</table>'+
+  '<div class="tt">'+(c.d?'<div>Desconto: − '+brl(c.d)+'</div>':'')+(am==='A'?'<div>Total sem alimentação: <b>'+brl(c.semAl)+'</b></div><div>Total com alimentação: <b>'+brl(c.comAl)+'</b></div>':'<div>Total Geral: <b>'+brl(totalOf(d,c))+'</b></div>')+'</div>';
+  if(!c.matP&&(d.items||[]).some(function(i){return i.d}))h+='<div class="bar">Materiais fornecidos pelo cliente</div><table><tr><th>Material</th><th class="n">Quantidade</th></tr>'+d.items.map(function(i){return i.d?'<tr><td>'+esc(i.d)+'</td><td class="n">'+(+i.q||0)+(i.u?' '+esc(i.u):'')+'</td></tr>':''}).join('')+'</table>';
+  h+='<div class="bar">Observações</div><div class="ob">Pagamento: '+esc(d.cond)+'. Validade de '+(+d.val||0)+' dias.'+(am==='C'?' Alimentação por conta do cliente.':'')+(d.obs?'<br>'+br(d.obs):'')+'</div>'+sig(db.cfg.nome||'Prestador',cl.nome)+foot();
+  txt='Olá, '+cl.nome+'! Segue o orçamento '+d.num+(d.obra?' ('+d.obra.split('\n')[0]+')':'')+'. Valor total: '+brl(am==='A'?c.semAl:totalOf(d,c))+'. Validade até '+fdata(addDias(d.data,d.val))+'.'}
+ else{h=hdr()+'<h2 class="ttl">RECIBO Nº '+esc(d.num)+'</h2>'+cdados+
+  kv('Dados do Recebimento',[['Valor',brl(d.valor)],['Por extenso',esc(extenso(+d.valor||0))],['Referente a',br(d.ref)],['Forma de pagto.',esc(d.forma)],['Data',fdata(d.data)],['Status',esc(d.status)]])+
+  '<p style="margin-top:20px">Recebi de <b>'+esc(cl.nome)+'</b> a importância de '+brl(d.valor)+' ('+esc(extenso(+d.valor||0))+'), dando plena quitação do valor acima.</p>'+sig(db.cfg.nome||'Assinatura')+foot();
+  txt='Olá, '+cl.nome+'! Segue o recibo '+d.num+' no valor de '+brl(d.valor)+', referente a '+d.ref+'.'}
+ $('paper').innerHTML=h;$('dWa').href=waLink(cl.tel,txt)}
+function editD(){var d=db.docs.find(function(x){return x.id===docId});pre={id:docId};go(d.tipo==='O'?'orc':'rec')}
+function delD(){if(!confirm('Excluir este registro?'))return;db.docs=db.docs.filter(function(d){return d.id!==docId&&d.oid!==docId});save();go('home')}
+
+/* configurações */
+var CF={nome:'c_nome',tel:'c_tel',end:'c_end',diaria:'c_diaria',ajud:'c_ajud',alim:'c_alim',cond:'c_cond',valid:'c_valid'};
+function rCfg(){Object.keys(CF).forEach(function(k){$(CF[k]).value=db.cfg[k]||''})}
+function saveCfg(){Object.keys(CF).forEach(function(k){var v=$(CF[k]).value.trim();db.cfg[k]=(k==='diaria'||k==='ajud'||k==='alim'||k==='valid')?(parseFloat(v)||0):v});save();toast('Dados salvos');go('home')}
+
+load();$('mes').value=today().slice(0,7);go('home');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
-carregar();renderItens();render();
 </script>
 </body>
 </html>

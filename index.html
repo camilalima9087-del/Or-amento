@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orçamentos de Obra</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1a36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#05080f;--pn:#0b1424;--cd:#101d33;--bd:#1e3050;--tx:#e6edf7;--mut:#8ea0bd;--ac:#2f7bff;--nv:#0a1a36;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--nv);border-bottom:1px solid var(--bd);padding:14px 16px;display:flex;align-items:center;gap:12px}
+header svg{color:#fff;flex:none}header h1{margin:0;font-size:19px}
+nav{background:var(--nv);display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--bd)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 14px;font:inherit;cursor:pointer}
+nav button.on{color:#fff;border-color:var(--ac)}
+.mv{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.wrap{grid-template-columns:440px 1fr;align-items:start}}
+@media(max-width:899px){.mv{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--bd)}.mv button{flex:1;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);font:inherit}.mv button.on{background:var(--ac);border-color:var(--ac);color:#fff}body.ver .panel{display:none}body:not(.ver) .sheet{display:none}.paper{padding:22px 18px!important}}
+details{background:var(--pn);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:13px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"▾";color:var(--mut)}details[open] summary::after{content:"▴"}
+details>div{padding:0 14px 14px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--cd)}
+.item label{margin:0 0 2px}.full{grid-column:1/-1}
+.btn{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);font:inherit;cursor:pointer}
+.hint{font-size:12px;color:var(--mut);margin:8px 0}
+#resumo{background:var(--nv);border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:14px}
+#resumo div{display:flex;justify-content:space-between;padding:2px 0}
+#resumo .t{font-weight:700;border-top:1px solid var(--bd);margin-top:5px;padding-top:6px}
+.sheet{overflow-x:auto}
+.bar{max-width:794px;margin:0 auto 10px}
+/* documento */
+.paper{background:#fff;color:#111827;padding:40px 44px;font-size:14px;max-width:794px;margin:0 auto;border-radius:4px;min-width:0}
+.ph{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #0b2a5b}
+.brand{display:flex;gap:10px;align-items:center;color:#0b2a5b}.brand b{font-size:17px}
+.ct{text-align:right;font-size:12.5px;color:#4b5563;line-height:1.5}
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 14px}
+.tt h2{margin:0;font-size:22px;letter-spacing:.1em;color:#0b2a5b}.tt span{color:#4b5563;font-size:13px}
+.kv{display:grid;grid-template-columns:100px 1fr;gap:4px 12px;font-size:13.5px;margin:0}.kv dt{color:#6b7280}.kv dd{margin:0}
+.paper h4{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin:22px 0 6px;font-weight:600}
+.paper table{width:100%;border-collapse:collapse}
+.paper th{font-size:12px;color:#6b7280;font-weight:600;border-bottom:1px solid #111827;padding:6px 4px;text-align:left}
+.paper td{padding:7px 4px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.paper .n{text-align:right;white-space:nowrap}
+.tots{margin:12px 0 0 auto;width:min(340px,100%)}
+.tots td{border:0;padding:3px 4px}.tots .g td{border-top:2px solid #0b2a5b;padding-top:8px;font-size:16px;font-weight:700;color:#0b2a5b}
+.paper p{margin:4px 0}.sm{font-size:12.5px;color:#4b5563}
+.val{margin:20px 0;padding:14px 0;border-top:1px solid #111827;border-bottom:1px solid #111827;display:flex;justify-content:space-between;align-items:baseline}
+.val b{font-size:24px;color:#0b2a5b}
+.txt{font-size:15px;line-height:1.7;margin:16px 0}
+.sg{display:flex;gap:40px;margin-top:64px}.sg div{flex:1;border-top:1px solid #111827;padding-top:4px;text-align:center;font-size:12px;color:#4b5563}
+@media print{body{background:#fff}header,nav,.mv,.panel,.bar{display:none!important}.wrap{display:block;padding:0}.sheet{display:block!important}.paper{padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<header>
+<svg width="36" height="36" viewBox="0 0 34 34"><path d="M3 31V14h8v17M11 31V4h10v27M21 31V10h10v21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+<h1>Orçamentos e Recibos de Obra</h1>
+</header>
+<nav><button id="tO" class="on">Orçamento</button><button id="tR">Recibo</button></nav>
+<div class="mv"><button id="vE" class="on">Preencher</button><button id="vV">Ver documento</button></div>
+
+<div class="wrap">
+<div class="panel">
+<details open><summary>Seus dados</summary><div>
+<label>Nome</label><input id="eNome">
+<div class="row"><div><label>Telefone</label><input id="eTel" inputmode="tel"></div><div><label>Cidade / Endereço</label><input id="eEnd"></div></div>
+</div></details>
+
+<details open><summary>Cliente e documento</summary><div>
+<label>Nome do cliente</label><input id="cNome">
+<label>Telefone do cliente</label><input id="cTel" inputmode="tel">
+<div class="row"><div><label>Nº</label><input id="num" value="001"></div><div><label>Data</label><input id="data" type="date"></div></div>
+</div></details>
+
+<details class="o" open><summary>Obra</summary><div>
+<label>Qual a obra / serviço</label><textarea id="obra" rows="2" placeholder="Ex.: reforma do banheiro, troca de piso, azulejo e box"></textarea>
+<label>Local da obra</label><input id="local" placeholder="Rua, número, bairro">
+</div></details>
+
+<details class="o"><summary>Mão de obra</summary><div>
+<label>Modalidade</label>
+<select id="tipo"><option value="E">Empreitada (preço fechado)</option><option value="D">Diária</option></select>
+<div class="row"><div><label id="lMo">Valor da empreitada (R$)</label><input id="vmo" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div><div><label>Dias de trabalho</label><input id="dias" type="number" min="1" step="1" inputmode="numeric" value="1"></div></div>
+</div></details>
+
+<details class="o"><summary>Ajudante</summary><div>
+<div class="row"><div><label>Qtd. de ajudantes</label><input id="qaj" type="number" min="0" step="1" inputmode="numeric" value="0"></div><div><label>Diária do ajudante (R$)</label><input id="vaj" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div></div>
+</div></details>
+
+<details class="o"><summary>Alimentação</summary><div>
+<label>Como fica</label>
+<select id="alm"><option value="C">Cliente fornece (sem custo no valor)</option><option value="P">Por conta do profissional (somar no valor)</option><option value="A">Mostrar as duas opções de valor</option></select>
+<label>Alimentação por pessoa / dia (R$)</label><input id="vali" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+</div></details>
+
+<details class="o"><summary>Materiais</summary><div>
+<label>Quem compra</label>
+<select id="mm"><option value="C">Cliente compra (lista só de referência)</option><option value="P">Profissional compra (somar no valor)</option></select>
+<p class="hint">Ex.: 500 tijolos por R$ 300 → quantidade 500, valor 300, "Total da quantidade". Cimento, 5 sacos a R$ 60 cada → valor 60, "Preço de cada unidade".</p>
+<datalist id="unids"><option value="un"><option value="carrada"><option value="milheiro"><option value="saco"><option value="m³"><option value="m²"><option value="kg"><option value="lata"><option value="barra"><option value="metro"></datalist>
+<div id="itens"></div>
+<button class="btn" id="addI">+ Adicionar material</button>
+</div></details>
+
+<details class="o"><summary>Condições e resumo</summary><div>
+<div class="row"><div><label>Desconto (R$)</label><input id="desc" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div><div><label>Validade (dias)</label><input id="val" type="number" min="1" inputmode="numeric" value="15"></div></div>
+<label>Pagamento</label><input id="cond" value="50% no início e 50% na entrega">
+<label>Resumo dos valores</label><div id="resumo"></div>
+</div></details>
+
+<details class="r" hidden open><summary>Recibo</summary><div>
+<label>Valor recebido (R$)</label><input id="rv" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+<label>Referente a</label><textarea id="rref" rows="2" placeholder="Ex.: 1ª parcela da reforma do banheiro"></textarea>
+<label>Forma de pagamento</label>
+<select id="rfp"><option>Dinheiro</option><option>PIX</option><option>Cartão</option><option>Transferência</option><option>Cheque</option></select>
+</div></details>
+
+<details open><summary>Observações</summary><div><textarea id="obs" rows="2"></textarea>
+<p class="hint">Para PDF: em "Ver documento", toque em "Imprimir / Salvar PDF" e escolha "Salvar como PDF". Seus dados ficam guardados neste aparelho.</p></div></details>
+</div>
+
+<div class="sheet"><div class="bar"><button class="btn" id="pr">Imprimir / Salvar PDF</button></div><div class="paper" id="doc"></div></div>
+</div>
+
+<script>
+var mode='O',items=[{d:'',q:1,v:0}];
+var $=function(i){return document.getElementById(i)};
+var brl=function(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+var num=function(i){return Math.max(0,parseFloat($(i).value)||0)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var br=function(s){return esc(s).replace(/\n/g,'<br>')};
+var lt=function(i){return i.m==='U'?(+i.q||0)*(+i.v||0):(+i.v||0)};
+var U=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+var D=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+var C=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+function a999(n){if(n===100)return'cem';var r=[],c=Math.floor(n/100),m=n%100;if(c)r.push(C[c]);if(m){if(m<20)r.push(U[m]);else{var t=D[Math.floor(m/10)],u=m%10;r.push(u?t+' e '+U[u]:t)}}return r.join(' e ')}
+function inteiro(n){if(n===0)return'zero';var p=[],mi=Math.floor(n/1e6),mil=Math.floor(n%1e6/1000),re=n%1000;
+ if(mi)p.push(a999(mi)+(mi>1?' milhões':' milhão'));if(mil)p.push(mil===1?'mil':a999(mil)+' mil');if(re)p.push(a999(re));
+ var s=p[0]||'';for(var i=1;i<p.length;i++){s+=(i===p.length-1&&(re<100||re%100===0)?' e ':', ')+p[i]}return s}
+function extenso(v){v=Math.round(v*100)/100;var r=Math.floor(v),c=Math.round((v-r)*100),o=[];
+ if(r)o.push(inteiro(r)+(r===1?' real':(r%1e6===0?' de reais':' reais')));
+ if(c)o.push(inteiro(c)+(c===1?' centavo':' centavos'));return o.length?o.join(' e '):'zero real'}
+function fdata(s){if(!s)return'';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+
+var campos=['eNome','eTel','eEnd'];
+function salvar(){try{var o={};campos.forEach(function(k){o[k]=$(k).value});localStorage.setItem('ob_emissor',JSON.stringify(o));localStorage.setItem('ob_num',$('num').value)}catch(e){}}
+function carregar(){try{var o=JSON.parse(localStorage.getItem('ob_emissor')||'{}');campos.forEach(function(k){if(o[k])$(k).value=o[k]});var n=localStorage.getItem('ob_num');if(n)$('num').value=n}catch(e){}}
+
+function renderItens(){var h='';items.forEach(function(it,i){var a=' data-i="'+i+'"';h+='<div class="item"><div class="full"><label>Material</label><input placeholder="Ex.: tijolo, areia, cimento" value="'+esc(it.d)+'"'+a+' data-f="d"></div><div><label>Quantidade</label><input type="number" min="0" step="any" inputmode="decimal" value="'+it.q+'"'+a+' data-f="q"></div><div><label>Unidade</label><input list="unids" placeholder="Ex.: carrada, saco" value="'+esc(it.u||'')+'"'+a+' data-f="u"></div><div><label>Valor (R$)</label><input type="number" min="0" step="0.01" inputmode="decimal" value="'+it.v+'"'+a+' data-f="v"></div><div><label>Esse valor é</label><select'+a+' data-f="m"><option value="T">Total da quantidade</option><option value="U"'+(it.m==='U'?' selected':'')+'>Preço de cada unidade</option></select></div><button class="btn full" data-x="'+i+'">Remover material</button></div>'});$('itens').innerHTML=h}
+
+var LOGO='<svg width="30" height="30" viewBox="0 0 34 34"><path d="M3 31V14h8v17M11 31V4h10v27M21 31V10h10v21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+function cab(t){return '<div class="ph"><div class="brand">'+LOGO+'<b>'+esc($('eNome').value||'Seu nome')+'</b></div><div class="ct">'+esc($('eTel').value)+'<br>'+esc($('eEnd').value)+'</div></div><div class="tt"><h2>'+t+'</h2><span>Nº '+esc($('num').value)+' · '+fdata($('data').value)+'</span></div>'}
+function kv(r){var h='<dl class="kv">';r.forEach(function(x){if(x[1])h+='<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'});return h+'</dl>'}
+function tr(a,b,c){return '<tr><td>'+a+'</td><td class="sm">'+b+'</td><td class="n">'+c+'</td></tr>'}
+function tot(a,b,g){return '<tr'+(g?' class="g"':'')+'><td>'+a+'</td><td class="n">'+b+'</td></tr>'}
+
+function render(){
+ var h='';
+ $('lMo').textContent=$('tipo').value==='D'?'Valor da diária (R$)':'Valor da empreitada (R$)';
+ if(mode==='O'){
+  var dias=Math.max(1,num('dias')),dia=$('tipo').value==='D',vmo=num('vmo'),qaj=Math.floor(num('qaj')),vaj=num('vaj'),vali=num('vali');
+  var mo=dia?vmo*dias:vmo,aj=qaj*vaj*dias,al=vali*(1+qaj)*dias,mat=0;
+  items.forEach(function(i){mat+=lt(i)});
+  var matP=$('mm').value==='P',base=mo+aj+(matP?mat:0),d=num('desc'),am=$('alm').value;
+  var semAl=Math.max(0,base-d),comAl=Math.max(0,base+al-d);
+  var R=function(a,b,t){return '<div'+(t?' class="t"':'')+'><span>'+a+'</span><span>'+brl(b)+'</span></div>'};
+  $('resumo').innerHTML=R('Mão de obra',mo)+(qaj?R('Ajudante',aj):'')+(matP?R('Materiais',mat):'')+R('Alimentação (se por conta dele)',al)+(d?R('Desconto',-d):'')+R('Total sem alimentação',semAl,1)+R('Total com alimentação',comAl,1);
+  h=cab('ORÇAMENTO')+kv([['Cliente',esc($('cNome').value)+($('cTel').value?' · '+esc($('cTel').value):'')],['Obra',br($('obra').value)],['Local',esc($('local').value)],['Modalidade',(dia?'Diária':'Empreitada')+' · prazo de '+dias+(dias>1?' dias':' dia')+' de trabalho']]);
+  h+='<h4>Composição do valor</h4><table><tr><th>Item</th><th>Detalhe</th><th class="n">Valor</th></tr>'+tr('Mão de obra',dia?dias+' × '+brl(vmo):'Empreitada (preço fechado)',brl(mo));
+  if(qaj>0)h+=tr('Ajudante',qaj+' × '+dias+' dia(s) × '+brl(vaj),brl(aj));
+  if(matP&&mat>0)h+=tr('Materiais','Por conta do profissional',brl(mat));
+  if(am==='P')h+=tr('Alimentação',(1+qaj)+' pessoa(s) × '+dias+' dia(s) × '+brl(vali),brl(al));
+  h+='</table>';
+  if(items.some(function(i){return i.d})){
+   h+='<h4>Materiais '+(matP?'(inclusos no valor)':'(fornecidos pelo cliente)')+'</h4><table><tr><th>Material</th><th class="n">Quantidade</th>'+(matP?'<th class="n">Valor</th>':'')+'</tr>';
+   items.forEach(function(i){if(i.d)h+='<tr><td>'+esc(i.d)+'</td><td class="n">'+(+i.q||0)+(i.u?' '+esc(i.u):'')+'</td>'+(matP?'<td class="n">'+brl(lt(i))+'</td>':'')+'</tr>'});
+   h+='</table>'}
+  h+='<table class="tots">'+(d?tot('Desconto','− '+brl(d)):'');
+  if(am==='A')h+=tot('Total sem alimentação',brl(semAl),1)+tot('Total com alimentação',brl(comAl),1);
+  else h+=tot('Valor total',brl(am==='P'?comAl:semAl),1);
+  h+='</table><p class="sm" style="text-align:right">'+(am==='A'?'Alimentação na segunda opção: por conta do profissional (+ '+brl(al)+').':am==='P'?'Alimentação por conta do profissional.':'Alimentação por conta do cliente.')+'</p>';
+  h+='<h4>Condições</h4>'+kv([['Pagamento',esc($('cond').value)],['Validade',Math.max(1,num('val'))+' dias']]);
+  if($('obs').value)h+='<h4>Observações</h4><p class="sm">'+br($('obs').value)+'</p>';
+  h+='<div class="sg"><div>'+esc($('eNome').value||'Prestador')+'</div><div>'+esc($('cNome').value||'Cliente')+'</div></div>';
+ }else{
+  var v=num('rv');
+  h=cab('RECIBO')+'<div class="val"><span>Valor recebido</span><b>'+brl(v)+'</b></div>'+
+  '<p class="txt">Recebi de <b>'+esc($('cNome').value||'__________')+'</b> a importância de '+brl(v)+' ('+esc(extenso(v))+'), referente a '+esc($('rref').value||'__________')+'.</p>'+
+  kv([['Pagamento',esc($('rfp').value)],['Data',fdata($('data').value)]])+
+  '<p class="txt">Por ser verdade, firmo o presente recibo, dando plena quitação do valor acima.</p>';
+  if($('obs').value)h+='<p class="sm">'+br($('obs').value)+'</p>';
+  h+='<div class="sg"><div>'+esc($('eNome').value||'Assinatura')+'</div></div>';
+ }
+ $('doc').innerHTML=h;salvar();
+}
+
+function setMode(m){mode=m;$('tO').className=m==='O'?'on':'';$('tR').className=m==='R'?'on':'';
+ document.querySelectorAll('.o').forEach(function(e){e.hidden=m!=='O'});
+ document.querySelectorAll('.r').forEach(function(e){e.hidden=m!=='R'});render()}
+function ver(v){document.body.classList.toggle('ver',v);$('vE').className=v?'':'on';$('vV').className=v?'on':'';window.scrollTo(0,0)}
+$('tO').onclick=function(){setMode('O')};$('tR').onclick=function(){setMode('R')};
+$('vE').onclick=function(){ver(false)};$('vV').onclick=function(){ver(true)};
+$('addI').onclick=function(){items.push({d:'',q:1,v:0});renderItens();render()};
+$('itens').addEventListener('input',function(e){var t=e.target,i=t.dataset.i;if(i==null)return;var f=t.dataset.f;items[i][f]=(f==='d'||f==='u'||f==='m')?t.value:parseFloat(t.value)||0;render()});
+$('itens').addEventListener('click',function(e){var x=e.target.dataset.x;if(x==null)return;items.splice(+x,1);if(!items.length)items.push({d:'',q:1,v:0});renderItens();render()});
+document.querySelectorAll('.panel input,.panel textarea,.panel select').forEach(function(el){if(!el.dataset.i)el.addEventListener('input',render)});
+$('data').value=new Date().toISOString().slice(0,10);
+$('pr').onclick=function(){window.print()};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+carregar();renderItens();render();
+</script>
+</body>
+</html>
